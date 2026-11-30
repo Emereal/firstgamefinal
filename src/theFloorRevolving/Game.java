@@ -61,6 +61,10 @@ public class Game {
 						dess+= ("\n"+next);
 				}
 				house.put(title, dess);
+				for (String s:house.keySet()) {
+					if (rooms.containsKey(s))
+						rooms.get(s).setDesc(house.get(s));
+				}
 //				else if (fileScan.nextLine().equals("#")) {
 //					house.put(r, dess);
 //					r = "";
@@ -217,7 +221,7 @@ public class Game {
 				room = room.getExit(0);
 				final String loc = room.getName();
 				CozyAdventureGUI.updLoc(loc);
-				CozyAdventureGUI.addStoryDtl("\nYou moved east to the "+room.getName()+"\n");
+				CozyAdventureGUI.addStoryDtl("\nYou moved east to the "+room.getName()+"\n"+room.getDesc()+"\n");
 			}
 		} else if (dir.equals("west")) {
 			if (room.getExit(1) == null) {
@@ -288,6 +292,7 @@ public class Game {
 					CozyAdventureGUI.addStoryDtl("\nYou've gotten a "+room.getItem(item)+"!!");
 				}
 				inventory.put(item, room.getItem(item));
+				JLabel itemlbl = new JLabel();
 				CozyAdventureGUI.updItems(room.getItem(item).getName(), true);
 				room.removeItem(item);
 			} else
@@ -459,6 +464,14 @@ public class Game {
 				break;
 			case "debug2":
 				CozyAdventureGUI.addStoryDtl("This is the 'Game' class.");
+				break;
+			case "debug3":
+				if (inventory.containsKey("jevilscythe")) {
+					CozyAdventureGUI.addStoryDtl("The Jevil Scythe broke!");
+					CozyAdventureGUI.updItems(inventory.get("jevilscythe").getName(), false);
+				} else {
+					CozyAdventureGUI.addStoryDtl("Oops! Can't debug without the scythe!");
+				}
 				break;
 			default:
 				CozyAdventureGUI.addStoryDtl("What did you just say?");

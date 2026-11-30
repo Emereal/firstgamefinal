@@ -189,12 +189,12 @@ public class CozyAdventureGUI extends JFrame {
     }
     
     public static void updItems(String item, boolean bool) {
+    	JLabel lbl = new JLabel("FILL IN");
     	if (bool) {
-    		JLabel lbl = new JLabel("FILL IN");
     		lbl.setFont(new Font("Serif", Font.PLAIN, 15));
     		lbl.setForeground(DARK_BROWN);
     		sidebar.add(lbl);
-    		lbl.setText(item);
+    		lbl.setText(lbl.getText()+"\n"+item);
     		sidebar.add(Box.createVerticalStrut(8));
     	} else {
     		JLabel label = null;
@@ -206,9 +206,7 @@ public class CozyAdventureGUI extends JFrame {
     					doo = true;
     			}
     		}
-    		if (doo) {
-    			sidebar.remove(label);
-    		}
+    		sidebar.remove(label);
     	}
     }
 

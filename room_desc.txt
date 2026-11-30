@@ -9,38 +9,40 @@ This is your home... and your prison where you're destined to
 Floor 1
 Around you are a whole bunch of people looking at their colorful 
  cubicles in this bland office building, or taking breaks watching
- videos and chatting. 
+ videos and chatting. Even Janice is here, and she's usually off. 
  Usually you wouldn't talk much, but for some reason, it seems that
  you've magically forgotten where the bathroom is.
  Surely one of these empty-bladdered folk could help you out?
 #
 Floor 1?
-Upon crawling up into the attic, the dust immediately hits you
- along with the feeling that there are definitely multiple
- spiders up here. Around you, you see multiple boxes and old
- appliances that we stored or didn't need until the winter.
- Spiderwebs connect between the boxes, as well as a single strip
- of light from the small window ahead. It's dusty up here, so
- don't launder around too long before you get sick.
+Despite what you read on the sign and what the room description tells you, 
+ you have a sneaking suspicion that the floor above the first floor
+ shouldn't be named 'Floor 1'. 
+ Despite that, there's no bathroom in sight, and it seems like everything
+ warped a little. Your boss' office is up here... but as far as you remember
+ (which isn't very long ago), your boss' office was downstairs. It seems 
+ like that isn't the case anymore. Jerry is over by the break area, 
+ beating a ton of people in rock paper scissors. Maybe he'll help you? 
 #
 Floor 1...
-This, is The Office. No, not the show, but a room in your house
- used by your father. There are papers scattered across the desk
- in front of you, along with a photo of your parents years
- before you were born, both adorned in white. In the middle of
- the desk, a Dell computer sits idle with many messy cords
- hooked into it. When you try to open it, you realize that it's
- locked with a password that you do not know.
+So, this is definitely not the first floor. The sign is a lie.
+ There's no people around except Kaylee, who seems to be crying in the corner.
+ The only thing left are empty cubicles with weird non-euclidean desks, various
+ amalgamous figurines and structures on them. You won't touch them.
+ You definitely won't be staying for long... but, there is a cafeteria
+ in the distance.
+ Time for a snack? Or maybe talk to Kaylee?
 #
 Floor 1.
-The kitchen, your favorite place to go when you're hungry
-specifically in the middle of the night. The island stands
-between you and salvation, the fridge sitting right next to
-the sink which seems to be dripping because someone didn't turn
-it off correctly. You should go turn it off. There's also
-plenty of items on the counter and many shelves you can search
-for more items, maybe they'll help you get into the garage south
-of here.
+Again? You thought you'd be done by now...
+ However, there was a change in scenery! You can't tell if that's a good or 
+ bad thing, but you definitely needed that. Around you is a grassy garden,
+ with a nice stream running through the middle. However, of course, you're 
+ enclosed in concrete walls and a ceiling. 
+ Your only way forward seems to be a single elevator, but its inoperational,
+ and a weird old guy is sitting in front of it.
+ 
+Maybe you can look around and find something? Preferably away from the green man?
 #
 Floor 2
 Uhh... second floor poggies?
@@ -54,12 +56,15 @@ You've managed to finally escape stunlock hell and get to the
 #
 Cafeteria
 This is a spacious area, with meals of varying levels of appeal
-sitting in front of hungry workers.
-The place seems a little like your highschool cafeteria, which
-scares you slightly because you aren't sure if the food is safe
-given the gum hidden under all the tables and the food stains
-everywhere. Though even without those, you aren't sure if you'd
-ever come to eat in this cafeteria.
+ sitting in front of hungry workers. Surprisingly, nobody seems
+ to care about the atrocity that is the main floor outside this
+ cafeteria.
+ The place seems a little like your highschool cafeteria, which
+ scares you slightly because you aren't sure if the food is safe
+ given the gum hidden under all the tables and the food stains
+ everywhere. Though even without all that, you aren't sure if you'd
+ ever come to eat in this cafeteria anyways.
+
 After all, what point is there to a cafeteria without chocolate milk?
 #
 Office
@@ -68,4 +73,9 @@ This is a pretty sad-looking office, besides the chalkboard and the
  you're not really supposed to be in here. Your boss just happened
  to be in the bathroom.. Even though he hasn't come back in an hour.
  Surely he wouldn't mind if you ate some chalk? 
+#
+Bathroom
+
+Congradulations, you get to take a piss now! Just go on over and use
+ the stall, and we'll be all done here. Thank you for playing.
 #

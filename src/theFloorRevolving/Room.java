@@ -99,6 +99,23 @@ public class Room implements Serializable {
 		locked = b;
 	}
 	
+	public boolean isVowel() {
+		char[] lttrs = this.getName().toLowerCase().toCharArray();
+		if (lttrs[0]=='a'||lttrs[0]=='e'||lttrs[0]=='i'||lttrs[0]=='o'||lttrs[0]=='u') {
+			return true;
+		}
+		return false;
+	}
+	
+	public String vowelPreset(boolean bool) {
+		if (this.isVowel()) {
+			if (bool)
+				return "The ";
+			return "the ";
+		}
+		return "";
+	}
+	
 	public String toString() {
 		String s = name;
 		s += "\n\n" + desc;
