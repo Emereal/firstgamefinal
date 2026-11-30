@@ -1,21 +1,28 @@
 package theFloorRevolving;
 
+import java.io.Serializable;
 import java.util.HashMap;
 
 //import labubu.Room;
 
-public class Room {
+public class Room implements Serializable {
 	private String name;
 	private String desc;
 	private Room[] femto;
 	private HashMap<String, Item> items;
 	private HashMap<String, Item> heavyitems;
+	private HashMap<String, NPC> people;
+	private boolean locked;
+	
 	public Room(String n, String d) {
 		name = n;
 		desc = d;
 		femto = new Room[6];
 		items = new HashMap<>();
 		heavyitems = new HashMap<>();
+		people = new HashMap<>();
+		Game.rooms.put(this.getName(), this);
+		locked = false;
 	}
 	public String getName() {
 		return name;
@@ -51,6 +58,12 @@ public class Room {
 		return null;
 	}
 	
+	public Item getHeavyItem(String name) {
+		if (heavyitems.get(name)!=null)
+			return heavyitems.get(name);
+		return null;
+	}
+	
 	public boolean isHeavy(String name) {
 		if (heavyitems.get(name)!=null)
 			return true;
@@ -61,6 +74,31 @@ public class Room {
 		if (items.isEmpty() == false);
 			items.remove(name);
 	}
+	
+	public NPC getNPC(String name) {
+		if (people.get(name)!=null)
+			return people.get(name);
+		return null;
+	}
+	
+	public boolean isNPC() {
+		if (people.isEmpty()==true)
+			return false;
+		return true;
+	}
+	
+	public void addNPC(String name, NPC person) {
+		people.put(name, person);
+	}
+	
+	public boolean getLockStatus() {
+		return locked;
+	}
+	
+	public void setLockStatus(boolean b) {
+		locked = b;
+	}
+	
 	public String toString() {
 		String s = name;
 		s += "\n\n" + desc;
