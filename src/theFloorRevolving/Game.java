@@ -36,13 +36,13 @@ public class Game {
 	private final static JTextArea storyText = new JTextArea();
     private final static JTextField commandField = new JTextField();
     private static final Color DARK_BROWN =
-            new Color(72, 53, 42);
+            new Color(55, 19, 97);
     private static final Color CREAM =
             new Color(250, 242, 222);
     private static final Color LIGHT_TAN =
             new Color(225, 207, 174);
     private static final Color BUTTON_COLOR =
-            new Color(232, 216, 186);
+            new Color(221, 186, 232);
     
     public static boolean jevil;
 	
@@ -168,7 +168,7 @@ public class Game {
 
        if (!command.isEmpty()) {
            button.addActionListener(
-                   e -> CozyAdventureGUI.handleCommand(command));
+                   e -> runGameGUI(command));
        }
 
        return button;
