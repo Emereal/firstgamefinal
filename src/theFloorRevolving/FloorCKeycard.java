@@ -17,7 +17,7 @@ public class FloorCKeycard extends Item {
 			Game.move("up");
 			used = true;
 		} else {
-			CozyAdventureGUI.addStoryDtl("There doesn't seem to be any scanners around that work on this keycard.\n Maybe this key works somewhere else?");
+			CozyAdventureGUI.addStoryDtl("\nThere doesn't seem to be any scanners around that work on this keycard.\n Maybe this key works somewhere else?");
 		}
 	}
 

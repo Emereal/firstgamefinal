@@ -403,7 +403,7 @@ public class Game {
 							CozyAdventureGUI.addStory("\n\t"+a);
 						}
 					} else {
-						CozyAdventureGUI.addStoryDtl("You are carrying nothing.");
+						CozyAdventureGUI.addStoryDtl("\nYou are carrying nothing.");
 					}
 					break;
 				case "use":
@@ -423,7 +423,7 @@ public class Game {
 						else if (inventory.containsKey(commando[1]))
 							inventory.get(commando[1]).open();
 						else
-							CozyAdventureGUI.addStoryDtl("There is no "+commando[1]+" to open..."+"\n");
+							CozyAdventureGUI.addStoryDtl("\nThere is no "+commando[1]+" to open..."+"\n");
 					} else {
 						CozyAdventureGUI.addStoryDtl("Close.");
 					}
@@ -446,11 +446,11 @@ public class Game {
 							if (commando.length>2)
 								room.getNPC(commando[1]).give(inventory.get(commando[2]));
 							else
-								CozyAdventureGUI.addStoryDtl("What are you going to give "+room.getNPC(commando[1]).getName()+"?");
+								CozyAdventureGUI.addStoryDtl("\nWhat are you going to give "+room.getNPC(commando[1]).getName()+"?");
 						else
-							CozyAdventureGUI.addStoryDtl("But nobody came...");
+							CozyAdventureGUI.addStoryDtl("\nBut nobody came...");
 					} else {
-						CozyAdventureGUI.addStoryDtl("And who are you giving it to? Your imaginary girlfriend?");
+						CozyAdventureGUI.addStoryDtl("\nAnd who are you giving it to? Your imaginary girlfriend?");
 					}
 					break;
 				case "read":
@@ -458,9 +458,9 @@ public class Game {
 						if (inventory.containsKey(commando[1])==true)
 							inventory.get(commando[1]).read();
 						else
-							CozyAdventureGUI.addStoryDtl("You don't have a "+commando[1]+"..."+"\n");
+							CozyAdventureGUI.addStoryDtl("\nYou don't have a "+commando[1]+"..."+"\n");
 					} else {
-						CozyAdventureGUI.addStoryDtl("Read what?");
+						CozyAdventureGUI.addStoryDtl("\nRead what?");
 					}
 					break;
 				case "look":
@@ -473,7 +473,7 @@ public class Game {
 					if (commando.length>1) {
 						Game.cleanTable(commando[1]);
 					} else {
-						CozyAdventureGUI.addStoryDtl("What are you cleaning?");
+						CozyAdventureGUI.addStoryDtl("\nWhat are you cleaning?");
 					}
 					break;
 				case "talk":
@@ -488,9 +488,9 @@ public class Game {
 									room.getNPC(commando[1]).talk();
 							}
 						} else
-							CozyAdventureGUI.addStoryDtl("But nobody came...");
+							CozyAdventureGUI.addStoryDtl("\nBut nobody came...");
 					} else {
-						CozyAdventureGUI.addStoryDtl("And who are you talking to? Yourself?");
+						CozyAdventureGUI.addStoryDtl("\nAnd who are you talking to? Yourself?");
 					}
 					break;
 				case "save":
@@ -502,7 +502,7 @@ public class Game {
 					CozyAdventureGUI.addStoryDtl("\n"+"Loaded save file."+"\n"+"Welcome back!"+"\n");
 					break;
 				case "help":
-					CozyAdventureGUI.addStoryDtl("To move, input a direction (north, up, down, east, etc.).\n You can try other commands like 'take', 'talk', 'search', or 'i' for inventory.\n");
+					CozyAdventureGUI.addStoryDtl("\nTo move, input a direction (north, up, down, east, etc.).\n You can try other commands like 'take', 'talk', 'search', or 'i' for inventory.\n");
 					break;
 				case "debug":
 					for (String r:house.keySet()) {
@@ -512,14 +512,15 @@ public class Game {
 						CozyAdventureGUI.addStory(a+"\n");
 					break;
 				case "debug2":
-					CozyAdventureGUI.addStoryDtl("This is the 'Game' class.");
+					CozyAdventureGUI.addStoryDtl("\nThis is the 'Game' class.");
 					break;
 				case "debug3":
-					if (inventory.containsKey("jevilscythe")) {
-						CozyAdventureGUI.addStoryDtl("The Jevil Scythe broke!");
-						CozyAdventureGUI.updItems(inventory.get("jevilscythe").getName(), false);
+					if (inventory.containsKey("\njevilscythe")) {
+						CozyAdventureGUI.addStoryDtl("\nThe Jevil Scythe broke!");
+						inventory.remove("jevilscythe");
+						Game.rooms.get("Office").removeItem("ralseiplush");
 					} else {
-						CozyAdventureGUI.addStoryDtl("Oops! Can't debug without the scythe!");
+						CozyAdventureGUI.addStoryDtl("\nOops! Can't debug without the scythe!");
 					}
 					break;
 				default:
