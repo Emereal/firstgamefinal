@@ -1,6 +1,7 @@
 package theFloorRevolving;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 //import labubu.Room;
@@ -58,10 +59,30 @@ public class Room implements Serializable {
 		return null;
 	}
 	
+	public ArrayList<Item> getItems(){
+		ArrayList<Item> itemlist = new ArrayList<>();
+		if (!items.isEmpty()) {
+			for (Item i:items.values())
+				itemlist.add(i);
+			return itemlist;
+		} else
+			return null;
+	}
+	
 	public Item getHeavyItem(String name) {
 		if (heavyitems.get(name)!=null)
 			return heavyitems.get(name);
 		return null;
+	}
+	
+	public ArrayList<Item> getHeavyItems(){
+		ArrayList<Item> itemlist = new ArrayList<>();
+		if (!heavyitems.isEmpty()) {
+			for (Item i:heavyitems.values())
+				itemlist.add(i);
+			return itemlist;
+		} else
+			return null;
 	}
 	
 	public boolean isHeavy(String name) {
@@ -89,6 +110,10 @@ public class Room implements Serializable {
 	
 	public void addNPC(String name, NPC person) {
 		people.put(name, person);
+	}
+	
+	public void removeNPC() {
+		people.clear();
 	}
 	
 	public boolean getLockStatus() {

@@ -30,6 +30,8 @@ public class Game {
 	protected static Room room = World.buildWorld();
 	protected static HashMap<String, String> house = new HashMap<>();
 	protected static HashMap<String, Item> inventory = new HashMap<>();
+	protected static HashMap<String, Item> cleaned = new HashMap<>();
+
 	
 	private final static JTextArea storyText = new JTextArea();
     private final static JTextField commandField = new JTextField();
@@ -41,6 +43,8 @@ public class Game {
             new Color(225, 207, 174);
     private static final Color BUTTON_COLOR =
             new Color(232, 216, 186);
+    
+    public static boolean jevil;
 	
 	public static void print(Object obj) {
 		System.out.println(obj);
@@ -194,7 +198,6 @@ public class Game {
             super.paintComponent(g);
 
             Graphics2D g2 = (Graphics2D) g.create();
-
             for (int y = 0; y < getHeight(); y += TILE_SIZE) {
                 for (int x = 0; x < getWidth(); x += TILE_SIZE) {
                     boolean alternate =
@@ -232,7 +235,7 @@ public class Game {
 				room = room.getExit(1);
 				final String loc = room.getName();
 				CozyAdventureGUI.updLoc(loc);
-				CozyAdventureGUI.addStoryDtl("\nYou moved west to the "+room.getName());
+				CozyAdventureGUI.addStoryDtl("\nYou moved west to the "+room.getName()+"\n"+room.getDesc()+"\n");
 			}
 		} else if (dir.equals("north")) {
 			if (room.getExit(2) == null) {
@@ -243,7 +246,7 @@ public class Game {
 				room = room.getExit(2);
 				final String loc = room.getName();
 				CozyAdventureGUI.updLoc(loc);
-				CozyAdventureGUI.addStoryDtl("\nYou moved north to the "+room.getName()+"\n");
+				CozyAdventureGUI.addStoryDtl("\nYou moved north to the "+room.getName()+"\n"+room.getDesc()+"\n");
 			}
 		} else if (dir.equals("south")) {
 			if (room.getExit(3) == null) {
@@ -254,18 +257,22 @@ public class Game {
 				room = room.getExit(3);
 				final String loc = room.getName();
 				CozyAdventureGUI.updLoc(loc);
-				CozyAdventureGUI.addStoryDtl("\nYou moved south to the "+room.getName()+"\n");
+				CozyAdventureGUI.addStoryDtl("\nYou moved south to the "+room.getName()+"\n"+room.getDesc()+"\n");
 			}
 		} else if (dir.equals("up")) {
 			if (room.getExit(4) == null) {
 				CozyAdventureGUI.addStoryDtl("You cannot move up!");
 			} else if (room.getExit(4).getLockStatus()==true){
-				CozyAdventureGUI.addStoryDtl("The "+room.getExit(4).getName()+" is locked! Try to look around!");
+				if (room.getExit(4).getName().contains("Floor")) {
+					CozyAdventureGUI.addStoryDtl("The next floor is locked! Try to look around!");
+				} else {
+					CozyAdventureGUI.addStoryDtl("The "+room.getExit(2).getName()+" is locked! Try to look around!");
+				}
 			} else {
 				room = room.getExit(4);
 				final String loc = room.getName();
 				CozyAdventureGUI.updLoc(loc);
-				CozyAdventureGUI.addStoryDtl("\nYou moved up to the "+room.getName()+"\n");
+				CozyAdventureGUI.addStoryDtl("\nYou moved up to the "+room.getName()+"\n"+room.getDesc()+"\n");
 			}
 		} else if (dir.equals("down")) {
 			if (room.getExit(5) == null) {
@@ -276,7 +283,7 @@ public class Game {
 				room = room.getExit(5);
 				final String loc = room.getName();
 				CozyAdventureGUI.updLoc(loc);
-				CozyAdventureGUI.addStoryDtl("\nYou moved down to the "+room.getName()+"\n");
+				CozyAdventureGUI.addStoryDtl("\nYou moved down to the "+room.getName()+"\n"+room.getDesc()+"\n");
 			}
 		}
 	}
@@ -290,6 +297,12 @@ public class Game {
 				}
 				else {
 					CozyAdventureGUI.addStoryDtl("\nYou've gotten a "+room.getItem(item)+"!!");
+					if (item.equals("jevilscythe")) {
+						jevil = true;
+						Game.rooms.get("Office").removeItem("ralseiplush");
+					} else if (item.equals("ralseiplush")) {
+						Game.rooms.get("Cubicle").removeItem("jevilscythe");
+					}
 				}
 				inventory.put(item, room.getItem(item));
 				JLabel itemlbl = new JLabel();
@@ -302,180 +315,217 @@ public class Game {
 		}
 	}
 	
+	public static void findItems() {
+		if (room.getItems()!=null) {	
+			for (Item i:room.getItems()) {
+				CozyAdventureGUI.addStory("\nThere is a "+i.getName()+" in the room!");
+			}
+		} 
+		if (room.getHeavyItems()!=null){
+			for (Item i:room.getHeavyItems()) {
+				CozyAdventureGUI.addStory("\nThere is a "+i.getName()+" in the room!");
+			}
+		} else {
+			CozyAdventureGUI.addStoryDtl("\nYou didn't find anything lying around...");
+		}
+	}
+	
+	public static void cleanTable(String item) {
+		if (room.getHeavyItem(item)!=null) {
+			if (!cleaned.containsValue(room.getHeavyItem(item))) {
+				cleaned.put(item, room.getHeavyItem(item));
+				CozyAdventureGUI.addStory("\nAfter some effort, you cleaned off the "+room.getHeavyItem(item).getName()+"!");
+			} else {
+				CozyAdventureGUI.addStory("\nYou've already cleaned this table!");
+			}
+		} else {
+			CozyAdventureGUI.addStory("\nThere are no tables to be cleaned...");
+		}
+	}
+	
 	
 	
 	    // Basic example game logic
 	    public static void runGameGUI(String rawCommand) {
-	    	loadDescriptions();
 	    	String command = rawCommand.toLowerCase(Locale.ROOT).trim().replaceAll("\\b(the|to|out)\\b", "");
 	        String militia = command.replaceAll("\\s+", " ");
 	        String[] commando = militia.split(" ");
 	        CozyAdventureGUI.addStory("\n> " + rawCommand);
 	        
 	        //just change switch cases to ours
-	        switch (commando[0]) {
-			case "go":
-				if (commando.length>1)
-					switch(commando[1]) {
-					case "up":
-						Game.move(commando[1]);
-						break;
-					case "down":
-						Game.move(commando[1]);
-						break;
-					case "north":
-						Game.move(commando[1]);
-						break;
-					case "south":
-						Game.move(commando[1]);
-						break;
-					case "east":
-						Game.move(commando[1]);
-						break;
-					case "west":
-						Game.move(commando[1]);
-						break;
-					default:
+	        if (getCurrentRoom().getName().equals("Bathroom")) {
+	        	switch(commando[0]) {
+	        		default:
+	        			CozyAdventureGUI.addStoryDtl("\n\nYou have finished the game! If you want to play again, exit to restart the game!");
+	        			break;
+	        	}
+	        } else {
+		        switch (commando[0]) {
+				case "go":
+					if (commando.length>1)
+						switch(commando[1]) {
+						case "up":
+							Game.move(commando[1]);
+							break;
+						case "down":
+							Game.move(commando[1]);
+							break;
+						case "north":
+							Game.move(commando[1]);
+							break;
+						case "south":
+							Game.move(commando[1]);
+							break;
+						case "east":
+							Game.move(commando[1]);
+							break;
+						case "west":
+							Game.move(commando[1]);
+							break;
+						default:
+							CozyAdventureGUI.addStoryDtl("Go where?");
+							break;
+						}
+					else
 						CozyAdventureGUI.addStoryDtl("Go where?");
-						break;
+					break;
+				case "take":
+					if (commando.length>1) {
+						Game.takeItem(commando[1]);
+					} else {
+						CozyAdventureGUI.addStoryDtl("Take what?");
 					}
-				else
-					CozyAdventureGUI.addStoryDtl("Go where?");
-				break;
-			case "take":
-				if (commando.length>1) {
-					Game.takeItem(commando[1]);
-				} else {
-					CozyAdventureGUI.addStoryDtl("Take what?");
-				}
-				break;
-			case "i":
-				if (inventory.isEmpty() != true) {
-					CozyAdventureGUI.addStory("\n\nYou have:\n");
-					for (Item a:inventory.values()) {
-						CozyAdventureGUI.addStory("\n\t"+a);
-					}
-				} else {
-					CozyAdventureGUI.addStoryDtl("You are carrying nothing.");
-				}
-				break;
-			case "use":
-				if (commando.length>1) {
-					if (inventory.containsKey(commando[1])==true)
-						inventory.get(commando[1]).use();
-					else
-						CozyAdventureGUI.addStoryDtl("You don't have a "+commando[1]+"..."+"\n");
-				} else {
-					CozyAdventureGUI.addStoryDtl("Use what?");
-				}
-				break;
-			case "open":
-				if (commando.length>1) {
-					if (room.getHeavyItem(commando[1])!=null)
-						room.getHeavyItem(commando[1]).open();
-					else if (inventory.containsKey(commando[1]))
-						inventory.get(commando[1]).open();
-					else
-						CozyAdventureGUI.addStoryDtl("There is no "+commando[1]+" to open..."+"\n");
-				} else {
-					CozyAdventureGUI.addStoryDtl("Close.");
-				}
-				break;
-			case "close":
-				if (commando.length>1) {
-					if (room.getHeavyItem(commando[1])!=null)
-						room.getHeavyItem(commando[1]).close();
-					else if (inventory.containsKey(commando[1]))
-						inventory.get(commando[1]).close();
-					else
-						CozyAdventureGUI.addStoryDtl("There is no "+commando[1]+" to close..."+"\n");
-				} else {
-					CozyAdventureGUI.addStoryDtl("Open.");
-				}
-				break;
-			case "give":
-				if (commando.length>1) {
-					if (room.isNPC()==true)
-						if (commando.length>2)
-							room.getNPC(commando[1]).give(inventory.get(commando[2]));
-						else
-							CozyAdventureGUI.addStoryDtl("What are you going to give "+room.getNPC(commando[1]).getName()+"?");
-					else
-						CozyAdventureGUI.addStoryDtl("But nobody came...");
-				} else {
-					CozyAdventureGUI.addStoryDtl("And who are you giving it to? Your imaginary girlfriend?");
-				}
-				break;
-			case "read":
-				if (commando.length>1) {
-					if (inventory.containsKey(commando[1])==true)
-						inventory.get(commando[1]).read();
-					else
-						CozyAdventureGUI.addStoryDtl("You don't have a "+commando[1]+"..."+"\n");
-				} else {
-					CozyAdventureGUI.addStoryDtl("Read what?");
-				}
-				break;
-			case "look":
-				CozyAdventureGUI.addStoryDtl("\n"+room.getName()+"\n"+house.get(room.getName())+"\n");
-				break;
-			case "check":
-				if (commando.length>1) {
-					if (commando[1].equals("change")) {
-						if (room.getName().equals("Attic")) {
-							room.getHeavyItem("safe").checkChange();
-						} else {
-							CozyAdventureGUI.addStoryDtl("\nWhat are you talking about?? You can't do that here.");
+					break;
+				case "i":
+					if (inventory.isEmpty() != true) {
+						CozyAdventureGUI.addStory("\n\nYou have:\n");
+						for (Item a:inventory.values()) {
+							CozyAdventureGUI.addStory("\n\t"+a);
 						}
 					} else {
-						CozyAdventureGUI.addStoryDtl("You can't check that dude.");
+						CozyAdventureGUI.addStoryDtl("You are carrying nothing.");
 					}
-				} else {
-					CozyAdventureGUI.addStoryDtl("You checkin me out or somethin?");
-				}
-				break;
-			case "talk":
-				if (commando.length>1) {
-					if (room.isNPC()==true)
-						room.getNPC(commando[1]).talk();
-					else
-						CozyAdventureGUI.addStoryDtl("But nobody came...");
-				} else {
-					CozyAdventureGUI.addStoryDtl("And who are you talking to? Yourself?");
-				}
-				break;
-			case "save":
-				saveGame();
-				CozyAdventureGUI.addStoryDtl("\n"+"Your progress has been saved!"+"\n");
-				break;
-			case "load":
-				loadGame();
-				CozyAdventureGUI.addStoryDtl("\n"+"Loaded save file."+"\n"+"Welcome back!"+"\n");
-				break;
-			case "help":
-				CozyAdventureGUI.addStoryDtl("To move, input a direction (north, up, down, east, etc.).\n You can try other commands like 'take', 'talk' or 'i' for inventory.\n");
-				break;
-			case "debug":
-				for (String r:house.keySet()) {
-					CozyAdventureGUI.addStory(r);
-				}
-				for (String a:house.values())
-					CozyAdventureGUI.addStory(a+"\n");
-				break;
-			case "debug2":
-				CozyAdventureGUI.addStoryDtl("This is the 'Game' class.");
-				break;
-			case "debug3":
-				if (inventory.containsKey("jevilscythe")) {
-					CozyAdventureGUI.addStoryDtl("The Jevil Scythe broke!");
-					CozyAdventureGUI.updItems(inventory.get("jevilscythe").getName(), false);
-				} else {
-					CozyAdventureGUI.addStoryDtl("Oops! Can't debug without the scythe!");
-				}
-				break;
-			default:
-				CozyAdventureGUI.addStoryDtl("What did you just say?");
-				break;
+					break;
+				case "use":
+					if (commando.length>1) {
+						if (inventory.containsKey(commando[1])==true)
+							inventory.get(commando[1]).use();
+						else
+							CozyAdventureGUI.addStoryDtl("You don't have a "+commando[1]+"..."+"\n");
+					} else {
+						CozyAdventureGUI.addStoryDtl("Use what?");
+					}
+					break;
+				case "open":
+					if (commando.length>1) {
+						if (room.getHeavyItem(commando[1])!=null)
+							room.getHeavyItem(commando[1]).open();
+						else if (inventory.containsKey(commando[1]))
+							inventory.get(commando[1]).open();
+						else
+							CozyAdventureGUI.addStoryDtl("There is no "+commando[1]+" to open..."+"\n");
+					} else {
+						CozyAdventureGUI.addStoryDtl("Close.");
+					}
+					break;
+				case "close":
+					if (commando.length>1) {
+						if (room.getHeavyItem(commando[1])!=null)
+							room.getHeavyItem(commando[1]).close();
+						else if (inventory.containsKey(commando[1]))
+							inventory.get(commando[1]).close();
+						else
+							CozyAdventureGUI.addStoryDtl("There is no "+commando[1]+" to close..."+"\n");
+					} else {
+						CozyAdventureGUI.addStoryDtl("Open.");
+					}
+					break;
+				case "give":
+					if (commando.length>1) {
+						if (room.isNPC()==true)
+							if (commando.length>2)
+								room.getNPC(commando[1]).give(inventory.get(commando[2]));
+							else
+								CozyAdventureGUI.addStoryDtl("What are you going to give "+room.getNPC(commando[1]).getName()+"?");
+						else
+							CozyAdventureGUI.addStoryDtl("But nobody came...");
+					} else {
+						CozyAdventureGUI.addStoryDtl("And who are you giving it to? Your imaginary girlfriend?");
+					}
+					break;
+				case "read":
+					if (commando.length>1) {
+						if (inventory.containsKey(commando[1])==true)
+							inventory.get(commando[1]).read();
+						else
+							CozyAdventureGUI.addStoryDtl("You don't have a "+commando[1]+"..."+"\n");
+					} else {
+						CozyAdventureGUI.addStoryDtl("Read what?");
+					}
+					break;
+				case "look":
+					CozyAdventureGUI.addStoryDtl("\n"+room.getName()+"\n"+house.get(room.getName())+"\n");
+					break;
+				case "search":
+					findItems();
+					break;
+				case "clean":
+					if (commando.length>1) {
+						Game.cleanTable(commando[1]);
+					} else {
+						CozyAdventureGUI.addStoryDtl("What are you cleaning?");
+					}
+					break;
+				case "talk":
+					if (commando.length>1) {
+						if (room.isNPC()==true) {
+							if (jevil) {
+								inventory.get("jevilscythe").use();
+							} else {
+								if (commando[1].equals("kaylee"))
+									room.getNPC("girl").talk();
+								else
+									room.getNPC(commando[1]).talk();
+							}
+						} else
+							CozyAdventureGUI.addStoryDtl("But nobody came...");
+					} else {
+						CozyAdventureGUI.addStoryDtl("And who are you talking to? Yourself?");
+					}
+					break;
+				case "save":
+					saveGame();
+					CozyAdventureGUI.addStoryDtl("\n"+"Your progress has been saved!"+"\n");
+					break;
+				case "load":
+					loadGame();
+					CozyAdventureGUI.addStoryDtl("\n"+"Loaded save file."+"\n"+"Welcome back!"+"\n");
+					break;
+				case "help":
+					CozyAdventureGUI.addStoryDtl("To move, input a direction (north, up, down, east, etc.).\n You can try other commands like 'take', 'talk', 'search', or 'i' for inventory.\n");
+					break;
+				case "debug":
+					for (String r:house.keySet()) {
+						CozyAdventureGUI.addStory(r);
+					}
+					for (String a:house.values())
+						CozyAdventureGUI.addStory(a+"\n");
+					break;
+				case "debug2":
+					CozyAdventureGUI.addStoryDtl("This is the 'Game' class.");
+					break;
+				case "debug3":
+					if (inventory.containsKey("jevilscythe")) {
+						CozyAdventureGUI.addStoryDtl("The Jevil Scythe broke!");
+						CozyAdventureGUI.updItems(inventory.get("jevilscythe").getName(), false);
+					} else {
+						CozyAdventureGUI.addStoryDtl("Oops! Can't debug without the scythe!");
+					}
+					break;
+				default:
+					CozyAdventureGUI.addStoryDtl("What did you just say?");
+					break;
+		        }
 	        }
 	    }
 //	            case "look":

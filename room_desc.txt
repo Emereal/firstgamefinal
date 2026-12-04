@@ -1,4 +1,7 @@
 Cubicle
+As you slowly come to, and rub the sleep out of your eyes from
+ blacking out on the job, you realize the disarray of your space.
+
 This is your home... and your prison where you're destined to 
  work illegal wages until you somehow find a better job!! 
  There's a computer on the lock screen in front of you, along with
@@ -12,6 +15,7 @@ Around you are a whole bunch of people looking at their colorful
  videos and chatting. Even Janice is here, and she's usually off. 
  Usually you wouldn't talk much, but for some reason, it seems that
  you've magically forgotten where the bathroom is.
+ 
  Surely one of these empty-bladdered folk could help you out?
 #
 Floor 1?
@@ -19,19 +23,23 @@ Despite what you read on the sign and what the room description tells you,
  you have a sneaking suspicion that the floor above the first floor
  shouldn't be named 'Floor 1'. 
  Despite that, there's no bathroom in sight, and it seems like everything
- warped a little. Your boss' office is up here... but as far as you remember
- (which isn't very long ago), your boss' office was downstairs. It seems 
- like that isn't the case anymore. Jerry is over by the break area, 
- beating a ton of people in rock paper scissors. Maybe he'll help you? 
+ warped a little. Your boss' office is to the east... but as far as you 
+ remember (which isn't very long ago), your boss' office was downstairs.
+ It seems like that isn't the case anymore. 
+ Jerry is over by the break area, beating a ton of people in rock paper scissors.
+ 
+ Maybe he'll help you? 
 #
 Floor 1...
 So, this is definitely not the first floor. The sign is a lie.
- There's no people around except Kaylee, who seems to be crying in the corner.
+ There's no people around except a girl you haven't seen around before, 
+ probably a new hire, who seems to be crying in the corner of her cubicle.
  The only thing left are empty cubicles with weird non-euclidean desks, various
  amalgamous figurines and structures on them. You won't touch them.
  You definitely won't be staying for long... but, there is a cafeteria
  in the distance.
- Time for a snack? Or maybe talk to Kaylee?
+ 
+ Time for a snack? Or maybe talk to the girl?
 #
 Floor 1.
 Again? You thought you'd be done by now...
@@ -45,21 +53,21 @@ Again? You thought you'd be done by now...
 Maybe you can look around and find something? Preferably away from the green man?
 #
 Floor 2
-Uhh... second floor poggies?
+Uh... you got to the second floor?
 
-You've managed to finally escape stunlock hell and get to the
+You've managed to finally escape stun-lock hell and get to the
  second floor. It's pretty normal, as you originally thought
  your journey to the second floor would be. Nobody's in here,
- all of your coworkers likely being stuck in the same loop that
+ all of your co-workers likely being stuck in the same loop that
  you were trapped in. However, to the north you can see the
- telltale sign that says "Bathrooms"
+ tell-tale sign that says "Bathrooms".
 #
 Cafeteria
 This is a spacious area, with meals of varying levels of appeal
  sitting in front of hungry workers. Surprisingly, nobody seems
  to care about the atrocity that is the main floor outside this
- cafeteria.
- The place seems a little like your highschool cafeteria, which
+ cafeteria, especially not the lunch lady.
+ The place seems a little like your high school cafeteria, which
  scares you slightly because you aren't sure if the food is safe
  given the gum hidden under all the tables and the food stains
  everywhere. Though even without all that, you aren't sure if you'd
@@ -72,10 +80,11 @@ This is a pretty sad-looking office, besides the chalkboard and the
  drawers on his desk there's no decoration of any kind. Then again, 
  you're not really supposed to be in here. Your boss just happened
  to be in the bathroom.. Even though he hasn't come back in an hour.
- Surely he wouldn't mind if you ate some chalk? 
+Given that the door to the next floor requires a keycard, it should
+ be in Todd's office.
+ Surely he wouldn't mind if you ate some chalk while you looked? 
 #
 Bathroom
 
-Congradulations, you get to take a piss now! Just go on over and use
- the stall, and we'll be all done here. Thank you for playing.
+Congratulations, you get to take a piss now! Thank you so much for playing my game!
 #

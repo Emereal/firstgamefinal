@@ -3,6 +3,7 @@ package theFloorRevolving;
 //import java.util.Scanner;
 
 public class World {
+	private static String user;
 	public static Room buildWorld() {
 		Room cubicle = new Room("Cubicle", Game.loadDescription("Cubicle"));
 		Room floor1a = new Room("Floor 1", Game.loadDescription("Floor 1"));
@@ -13,6 +14,7 @@ public class World {
 		Room floor1d = new Room("Floor 1.", Game.loadDescription("Floor 1."));
 		Room floor2 = new Room("Floor 2", Game.loadDescription("Floor 2"));
 		Room bathroom = new Room("Bathroom", Game.loadDescription("Bathroom"));
+		
 		
 		cubicle.addExit(floor1a, 0); // 0=east, 1=west, 2=north, 3=south, 4=up, 5=down... east to the main floor, 1a
 		floor1a.addExit(cubicle, 1); // west to your cubicle
@@ -31,22 +33,28 @@ public class World {
 		floor2.addExit(bathroom, 2); // north to the bathroom!
 		bathroom.addExit(floor2, 3); // south to the second floor
 		
-		cubicle.addItem("jevilscythe", new Item("Jevil Scythe")); //edit to only appear post to talking to the 1d NPC
+//		cubicle.addItem("jevilscythe", new Item("Jevil Scythe")); //edit to only appear post to talking to the 1d NPC
 		cubicle.addItem("itemvoweltest", new Item("Item Vowel Test"));
-		office.addItem("ralseiplush", new Item("Ralsei Plush")); //edit to only appear post to talking to the 1d NPC
+//		office.addItem("ralseiplush", new Item("Ralsei Plush")); //edit to only appear post to talking to the 1d NPC
 		cubicle.addHeavyItem("desk", new Item("Desk"));
 		cafeteria.addHeavyItem("roundtable", new Item("Round Table"));
-		office.addHeavyItem("desk2", new Item("Desk"));
-		floor1a.addItem("floor2keycarda", new Item("Floor 2 Keycard A"));
+		office.addHeavyItem("vintagedesk", new Item("Vintage Desk"));
 		cafeteria.addItem("gourmetlunch", new Item("Gourmet Lunch"));
 		cafeteria.addItem("moss", new Item("Moss"));
+		floor1b.addHeavyItem("breakroomtable", new Item("Break Room Table"));
+		office.addItem("keycard", new FloorCKeycard());
+		
+		floor1a.addNPC("janice", new Janice());
+		floor1b.addNPC("jerry", new Jerry());
+		floor1c.addNPC("girl", new Kaylee());
+		cafeteria.addNPC("lunchlady", new LunchLady());
+		floor1d.addNPC("man", new MysteriousMan());
 		
 		office.setLockStatus(true);
 		floor1b.setLockStatus(true);
 		floor1c.setLockStatus(true);
 		floor1d.setLockStatus(true);
 		floor2.setLockStatus(true);
-		bathroom.setLockStatus(true);
 		
 		return cubicle;		
 	}

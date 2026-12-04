@@ -30,6 +30,8 @@ public class CozyAdventureGUI extends JFrame {
 
     protected static JLabel locationValue =
             new JLabel(curr.getName());
+    
+    public boolean jevil = false;
 
     // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     
@@ -51,11 +53,11 @@ public class CozyAdventureGUI extends JFrame {
         header.setBackground(DARK_BROWN);
         header.setBorder(new EmptyBorder(12, 16, 12, 16));
 
-        JLabel title = new JLabel("The Home Game");
+        JLabel title = new JLabel("The World Revolving");
         title.setFont(new Font("Serif", Font.BOLD, 28));
         title.setForeground(CREAM);
 
-        JLabel subtitle = new JLabel("An adventure awaits...");
+        JLabel subtitle = new JLabel("You really need to pee...");
         subtitle.setFont(new Font("Serif", Font.ITALIC, 14));
         subtitle.setForeground(LIGHT_TAN);
 
@@ -78,13 +80,13 @@ public class CozyAdventureGUI extends JFrame {
 
         JLabel storyHeading = new JLabel("YOUR PROGRESS");
         storyHeading.setFont(
-                new Font("SansSerif", Font.BOLD, 13));
+                new Font("SansSerif", Font.BOLD, 18));
         storyHeading.setForeground(DARK_BROWN);
 
         storyText.setEditable(false);
         storyText.setLineWrap(true);
         storyText.setWrapStyleWord(true);
-        storyText.setFont(new Font("Serif", Font.PLAIN, 17));
+        storyText.setFont(new Font("Serif", Font.PLAIN, 20));
         storyText.setForeground(DARK_BROWN);
         storyText.setBackground(CREAM);
         storyText.setMargin(new Insets(8, 4, 8, 4));
@@ -109,7 +111,7 @@ public class CozyAdventureGUI extends JFrame {
         JLabel locationHeading = makeHeading("LOCATION");
         JLabel inventoryHeading = makeHeading("INVENTORY ");
 
-        locationValue.setFont(new Font("Serif", Font.PLAIN, 15));
+        locationValue.setFont(new Font("Serif", Font.PLAIN, 16));
         locationValue.setForeground(DARK_BROWN);
 
         sidebar.add(locationHeading);
@@ -189,12 +191,15 @@ public class CozyAdventureGUI extends JFrame {
     }
     
     public static void updItems(String item, boolean bool) {
-    	JLabel lbl = new JLabel("FILL IN");
+    	JLabel lbl = new JLabel("");
     	if (bool) {
     		lbl.setFont(new Font("Serif", Font.PLAIN, 15));
     		lbl.setForeground(DARK_BROWN);
     		sidebar.add(lbl);
-    		lbl.setText(lbl.getText()+"\n"+item);
+    		if (lbl.getText().equals(""))
+    			lbl.setText(item);
+    		else
+    			lbl.setText(lbl.getText()+", "+item);
     		sidebar.add(Box.createVerticalStrut(8));
     	} else {
     		JLabel label = null;
@@ -332,21 +337,6 @@ public class CozyAdventureGUI extends JFrame {
 			break;
 		case "look":
 			CozyAdventureGUI.addStoryDtl("\n"+Game.room.getName()+"\n"+Game.house.get(Game.room.getName())+"\n");
-			break;
-		case "check":
-			if (commando.length>1) {
-				if (commando[1].equals("change")) {
-					if (Game.room.getName().equals("Attic")) {
-						Game.room.getHeavyItem("safe").checkChange();
-					} else {
-						CozyAdventureGUI.addStoryDtl("\nWhat are you talking about?? You can't do that here.");
-					}
-				} else {
-					CozyAdventureGUI.addStoryDtl("You can't check that dude.");
-				}
-			} else {
-				CozyAdventureGUI.addStoryDtl("You checkin me out or somethin?");
-			}
 			break;
 		case "talk":
 			if (commando.length>1) {

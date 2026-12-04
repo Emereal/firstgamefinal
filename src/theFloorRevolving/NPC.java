@@ -8,9 +8,11 @@ import javax.swing.JOptionPane;
 public class NPC { //first npc in 1b will have you play rock paper scissors for office keys, second in 1c will ask for lunch for the next floor,
 	//               third npc in cafeteria will make you clean the tables around the building for a free lunch, and last in 1d must be slain with
 	private String name; // the JevilScythe in your cubicle or convinced to leave with the Ralsei plushie after talking to him once.
+	private String user;
 	
 	public NPC(String n) {
 		name = n;
+		user = "Kai";
 	}
 
 	public String getName() {
@@ -19,6 +21,14 @@ public class NPC { //first npc in 1b will have you play rock paper scissors for 
 
 	public void setName(String name) {
 		this.name = name;
+	}
+	
+	public String getUser() {
+		return user;
+	}
+	
+	public void setUser(String u) {
+		user = u;
 	}
 	
 	public void say(String dia) {
@@ -41,6 +51,15 @@ public class NPC { //first npc in 1b will have you play rock paper scissors for 
 		String choice = JOptionPane.showInputDialog(null, "Choose an option: ");
 		ch = Integer.valueOf(choice);
 		return ch;
+	}
+	
+	public String charResponse(String[] opt) {
+		int ch = 0;
+		for (int i=0;i<opt.length;i++) {
+			CozyAdventureGUI.addStory((char)(i+65)+") "+opt[i]);
+		}
+		String choice = JOptionPane.showInputDialog(null, "Choose an option: ");
+		return choice;
 	}
 
 }
